@@ -298,27 +298,6 @@
       </div>
     </div>
 
-    <div class="form-wrap" id="form-wrap">
-      <p class="form-label">Sé el primero en saberlo cuando lancemos.</p>
-      <div class="form-row">
-        <input
-          type="email"
-          class="form-input"
-          id="email-input"
-          placeholder="director@miescuela.com"
-          required
-        />
-        <button class="form-btn" onclick="handleSubmit()">Avísame</button>
-      </div>
-      <p class="form-note">Sin spam. Solo te avisamos cuando estemos listos.</p>
-    </div>
-
-    <div class="success" id="success">
-      <div class="success-emoji">🎉</div>
-      <p class="success-title">¡Listo! Te avisamos en cuanto lancemos.</p>
-      <p class="success-sub">Guardamos tu correo: <span class="success-email" id="success-email"></span></p>
-    </div>
-
     <a href="https://educavita.com" class="back-link">← Volver al sitio principal</a>
 
   </main>
@@ -342,24 +321,8 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
-
-    // Form
-    function handleSubmit() {
-      const input = document.getElementById('email-input');
-      if (!input.value || !input.validity.valid) {
-        input.focus();
-        return;
-      }
-      document.getElementById('success-email').textContent = input.value;
-      document.getElementById('form-wrap').style.display = 'none';
-      const s = document.getElementById('success');
-      s.classList.add('show');
-    }
-
-    document.getElementById('email-input').addEventListener('keydown', e => {
-      if (e.key === 'Enter') handleSubmit();
-    });
   </script>
+  <script async src="https://tally.so/widgets/embed.js"></script>
 
 </body>
 </html>

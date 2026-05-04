@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Próximamente · Educavita</title>
+  <meta name="description" content="Algo grande está llegando. Educavita se renueva." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080B14;
+      --bg2: #0F1420;
+      --primary: #FF5630;
+      --secondary: #00C9A7;
+      --text: #F0F4FF;
+      --text2: #8892AA;
+      --border: #1E2535;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Orbes de fondo */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: var(--primary);
+      top: -200px; left: -200px;
+      opacity: 0.12;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: var(--secondary);
+      bottom: -150px; right: -150px;
+      opacity: 0.10;
+      animation-delay: 3s;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Logo */
+    .logo {
+      position: fixed;
+      top: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+    .logo img { height: 36px; width: auto; }
+
+    /* Contenido */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 720px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(255, 86, 48, 0.1);
+      border: 1px solid rgba(255, 86, 48, 0.25);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    /* Headline */
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 span { color: var(--primary); }
+
+    /* Subtítulo */
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text2);
+      line-height: 1.7;
+      max-width: 540px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .countdown-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      min-width: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .countdown-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .countdown-label {
+      font-size: 0.75rem;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Form */
+    .form-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 460px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .form-label {
+      font-size: 0.95rem;
+      color: var(--text2);
+      font-weight: 500;
+    }
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+    }
+    .form-input {
+      flex: 1;
+      height: 48px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0 1.25rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input::placeholder { color: var(--text2); }
+    .form-input:focus { border-color: var(--primary); }
+    .form-btn {
+      height: 48px;
+      padding: 0 1.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .form-btn:hover { opacity: 0.9; }
+    .form-btn:active { transform: scale(0.98); }
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text2);
+    }
+
+    /* Success */
+    .success {
+      display: none;
+      background: var(--bg2);
+      border: 1px solid rgba(255, 86, 48, 0.3);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      animation: fadeUp 0.4s ease both;
+    }
+    .success.show { display: block; }
+    .success-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .success-title { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .success-sub { font-size: 0.9rem; color: var(--text2); }
+    .success-email { color: var(--primary); }
+
+    /* Back link */
+    .back-link {
+      font-size: 0.875rem;
+      color: var(--text2);
+      text-decoration: none;
+      transition: color 0.2s;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+    .back-link:hover { color: var(--primary); }
+
+    /* Footer */
+    .footer {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text2);
+      z-index: 10;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .countdown { gap: 0.5rem; }
+      .countdown-item { min-width: 68px; padding: 1rem; }
+      .countdown-num { font-size: 1.8rem; }
+      .form-row { flex-direction: column; }
+      .form-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="logo">
+    <a href="https://educavita.vercel.app">
+      <img src="https://8cqior4lr65f7ojy.public.blob.vercel-storage.com/educavita_logo.png" alt="Educavita" style="height:36px;width:auto;" />
+    </a>
+  </div>
+
+  <main class="content">
+
+    <span class="eyebrow">Algo grande está llegando</span>
+
+    <h1>Próxima<span>mente.</span></h1>
+
+    <p class="subtitle">
+      Educavita se está renovando. Más rápida, más poderosa y lista para llevar la gestión de tu escuela al siguiente nivel.
+    </p>
+
+    <div class="countdown">
+      <div class="countdown-item">
+        <span class="countdown-num" id="days">00</span>
+        <span class="countdown-label">Días</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="hours">00</span>
+        <span class="countdown-label">Horas</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="minutes">00</span>
+        <span class="countdown-label">Minutos</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="seconds">00</span>
+        <span class="countdown-label">Segundos</span>
+      </div>
+    </div>
+
+    <div class="form-wrap" id="form-wrap">
+      <p class="form-label">Sé el primero en saberlo cuando lancemos.</p>
+      <div class="form-row">
+        <input
+          type="email"
+          class="form-input"
+          id="email-input"
+          placeholder="director@miescuela.com"
+          required
+        />
+        <button class="form-btn" onclick="handleSubmit()">Avísame</button>
+      </div>
+      <p class="form-note">Sin spam. Solo te avisamos cuando estemos listos.</p>
+    </div>
+
+    <div class="success" id="success">
+      <div class="success-emoji">🎉</div>
+      <p class="success-title">¡Listo! Te avisamos en cuanto lancemos.</p>
+      <p class="success-sub">Guardamos tu correo: <span class="success-email" id="success-email"></span></p>
+    </div>
+
+    <a href="https://educavita.com" class="back-link">← Volver al sitio principal</a>
+
+  </main>
+
+  <footer class="footer">
+    © 2026 EDUCAVITA · educavita.com
+  </footer>
+
+  <script>
+    // Countdown
+    const target = new Date('2026-07-01T00:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) return;
+      const pad = n => String(Math.floor(n)).padStart(2, '0');
+      document.getElementById('days').textContent = pad(diff / 864e5);
+      document.getElementById('hours').textContent = pad((diff % 864e5) / 36e5);
+      document.getElementById('minutes').textContent = pad((diff % 36e5) / 6e4);
+      document.getElementById('seconds').textContent = pad((diff % 6e4) / 1e3);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Form
+    function handleSubmit() {
+      const input = document.getElementById('email-input');
+      if (!input.value || !input.validity.valid) {
+        input.focus();
+        return;
+      }
+      document.getElementById('success-email').textContent = input.value;
+      document.getElementById('form-wrap').style.display = 'none';
+      const s = document.getElementById('success');
+      s.classList.add('show');
+    }
+
+    document.getElementById('email-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSubmit();
+    });
+  </script>
+
+</body>
+</html>
